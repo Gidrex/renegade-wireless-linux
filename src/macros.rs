@@ -83,8 +83,8 @@ impl Repeat {
     pub fn code(self) -> u8 {
         match self {
             Self::Times(n) => n,
-            Self::Hold => 0xff,
-            Self::UntilPress => 0xfe,
+            Self::Hold => 0xfe,
+            Self::UntilPress => 0xff,
         }
     }
 
@@ -92,8 +92,8 @@ impl Repeat {
     #[must_use]
     pub fn from_code(c: u8) -> Self {
         match c {
-            0xff => Self::Hold,
-            0xfe => Self::UntilPress,
+            0xfe => Self::Hold,
+            0xff => Self::UntilPress,
             n => Self::Times(n),
         }
     }
@@ -364,8 +364,8 @@ mod tests {
         assert!(parse(&vec!["down:a"; MAX_EVENTS + 1]).is_err());
         let full = encode(&parse(&vec!["down:a"; MAX_EVENTS]).unwrap(), "");
         assert!(full.len() <= MACRO_LEN && full.len() + 5 > MACRO_LEN);
-        assert_eq!(Repeat::parse("hold").unwrap().code(), 0xff);
+        assert_eq!(Repeat::parse("hold").unwrap().code(), 0xfe);
         assert!(Repeat::parse("254").is_err());
-        assert_eq!(Repeat::from_code(0xfe), Repeat::UntilPress);
+        assert_eq!(Repeat::from_code(0xff), Repeat::UntilPress);
     }
 }
